@@ -72,3 +72,18 @@ test_that("startup(2) is deprecated in favour of tidymodels = TRUE", {
   )
   expect_setequal(attached, c(type_1_pkg, type_2_pkg))
 })
+
+test_that("quiet = TRUE also silences theme_pedr()'s font message", {
+  skip_if_not_installed("tidyverse")
+  skip_if_not_installed("readxl")
+  local_ggplot2_state()
+  local_mocked_bindings(
+    system_fonts = function() data.frame(family = character()),
+    .package = "systemfonts"
+  )
+
+  expect_silent(startup(quiet = TRUE))
+
+  msgs <- capture_messages(capture_output(startup()))
+  expect_match(msgs, "Can not find the font", all = FALSE)
+})
