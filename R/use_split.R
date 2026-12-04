@@ -68,11 +68,7 @@ use_split <- function(
   }
 
   if (is.null(times)) {
-    times <- switch(resamples,
-      vfold = 10L,
-      bootstraps = 25L,
-      NULL
-    )
+    times <- switch(resamples, vfold = 10L, bootstraps = 25L, NULL)
   } else if (
     !is.numeric(times) ||
       length(times) != 1 ||
@@ -83,8 +79,13 @@ use_split <- function(
     cli::cli_abort("{.arg times} must be a single whole number >= 2.")
   }
 
-  if (!is.numeric(prop) || length(prop) != 1 || is.na(prop) ||
-    prop <= 0 || prop >= 1) {
+  if (
+    !is.numeric(prop) ||
+      length(prop) != 1 ||
+      is.na(prop) ||
+      prop <= 0 ||
+      prop >= 1
+  ) {
     cli::cli_abort("{.arg prop} must be a single number between 0 and 1.")
   }
 
@@ -130,7 +131,14 @@ split_code <- function(data_text, prefix, strata, resamples, times, prop) {
     "library(tidymodels)",
     "",
     new_seed(),
-    paste0(split_name, " <- initial_split(", data_text, prop_arg, strata_arg, ")"),
+    paste0(
+      split_name,
+      " <- initial_split(",
+      data_text,
+      prop_arg,
+      strata_arg,
+      ")"
+    ),
     paste0(train_name, " <- training(", split_name, ")"),
     paste0(prefix, "_test <- testing(", split_name, ")")
   )
@@ -140,7 +148,12 @@ split_code <- function(data_text, prefix, strata, resamples, times, prop) {
       resamples,
       vfold = paste0("vfold_cv(", train_name, ", v = ", times, strata_arg, ")"),
       bootstraps = paste0(
-        "bootstraps(", train_name, ", times = ", times, strata_arg, ")"
+        "bootstraps(",
+        train_name,
+        ", times = ",
+        times,
+        strata_arg,
+        ")"
       )
     )
     code <- c(
