@@ -1,6 +1,6 @@
 Package: pederlib2
 Title: Personal package take two
-Version: 0.1.0
+Version: 0.1.0.9000
 Authors@R: 
     person("Peder Sebastian", "Martinsen", , "peder.s.martinsen@gmail.com", role = c("aut", "cre"))
 Description: Personal package.
@@ -13,13 +13,13 @@ Imports:
     ggh4x,
     ggplot2 (>= 4.0.0),
     grDevices,
+    lifecycle,
     rlang,
     scales,
     systemfonts,
     utils
 Suggests:
     clipr,
-    lifecycle,
     readxl,
     testthat (>= 3.1.7),
     tidymodels,

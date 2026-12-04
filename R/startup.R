@@ -1,29 +1,42 @@
 #' Start up
 #'
-#' @param ... optional numeric flags. Pass `2` to also attach tidymodels packages.
-#' @param quiet if `TRUE`, suppresses all messages
 #' @description
 #' Attaches commonly used packages and sets ggplot2 defaults:
-#' - Default (no args): tidyverse + readxl
-#' - `startup(2)`: adds tidymodels core packages
+#' - tidyverse and readxl are always attached.
+#' - With `tidymodels = TRUE`, the core tidymodels packages are attached too.
 #'
-#' @returns invisibly returns a character vector of attached package names
+#' Geom defaults for points and rectangles are set to a dark blue, and
+#' [theme_pedr()] becomes the active theme.
+#'
+#' @param ... `r lifecycle::badge("deprecated")` Previously `startup(2)`
+#'   attached tidymodels; use `tidymodels = TRUE` instead.
+#' @param tidymodels If `TRUE`, also attach the core tidymodels packages.
+#' @param quiet If `TRUE`, suppresses all messages.
+#'
+#' @returns The names of the attached packages, invisibly.
 #' @export
 #'
 #' @examplesIf rlang::is_installed(c("tidyverse", "readxl"))
 #' startup()
-startup <- function(..., quiet = FALSE) {
-  ggplot2::update_geom_defaults("rect", list(fill = "#1d3557", alpha = 0.9))
-  ggplot2::update_geom_defaults("point", list(color = "#1d3557", alpha = 0.9))
-  theme_output <-
-    utils::capture.output(
-      ggplot2::theme_set(theme_pedr()),
-      type = "message"
+#'
+#' @examplesIf rlang::is_installed(c("tidyverse", "readxl", "tidymodels"))
+#' startup(tidymodels = TRUE, quiet = TRUE)
+startup <- function(..., tidymodels = FALSE, quiet = FALSE) {
+  if (rlang::dots_n(...) > 0) {
+    dots <- unlist(rlang::dots_list(...))
+    lifecycle::deprecate_warn(
+      when = "0.2.0",
+      what = "startup(...)",
+      with = "startup(tidymodels)"
     )
-
-  type_2_info <- NULL
-
-  dots <- if (rlang::dots_n(...) == 0) 1L else unlist(rlang::dots_list(...))
+    tidymodels <- tidymodels || 2 %in% dots
+  }
+  if (!rlang::is_bool(tidymodels)) {
+    cli::cli_abort("{.arg tidymodels} must be `TRUE` or `FALSE`.")
+  }
+  if (!rlang::is_bool(quiet)) {
+    cli::cli_abort("{.arg quiet} must be `TRUE` or `FALSE`.")
+  }
 
   type_1 <- c(
     "ggplot2",
@@ -55,6 +68,18 @@ startup <- function(..., quiet = FALSE) {
   attached_pkg <- c(type_1, "readxl")
 
   rlang::check_installed(c("tidyverse", "readxl"))
+  if (tidymodels) {
+    rlang::check_installed(type_2)
+  }
+
+  ggplot2::update_geom_defaults("rect", list(fill = "#1d3557", alpha = 0.9))
+  ggplot2::update_geom_defaults("point", list(color = "#1d3557", alpha = 0.9))
+  theme_output <-
+    utils::capture.output(
+      ggplot2::theme_set(theme_pedr()),
+      type = "message"
+    )
+
   for (pkg in c("tidyverse", "readxl")) {
     attach_pkg(pkg)
   }
@@ -65,8 +90,8 @@ startup <- function(..., quiet = FALSE) {
     print_pkgs("readxl", indent = FALSE)
   )
 
-  if (2 %in% dots) {
-    rlang::check_installed(type_2)
+  type_2_info <- NULL
+  if (tidymodels) {
     for (pkg in type_2) {
       attach_pkg(pkg)
     }
