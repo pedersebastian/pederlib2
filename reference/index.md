@@ -12,3 +12,6 @@
   : Theme_pedr - Custom ggplot2 theme
 - [`to_tribble()`](https://pedersebastian.github.io/pederlib2/reference/to_tribble.md)
   : To tribble
+- [`use_split()`](https://pedersebastian.github.io/pederlib2/reference/use_split.md)
+  **\[experimental\]** : Generate code for splitting data into training,
+  testing and resamples

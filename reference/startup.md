@@ -34,16 +34,16 @@ startup()
 #> ── Attaching packs: ────────────────────────────────────────────────────────────
 #> 
 #> ───────────────────────────────  * Tidyverse: *  ───────────────────────────────
-#> — ✔ ggplot2      4.0.2     
+#> — ✔ ggplot2      4.0.5     
 #> — ✔ tibble       3.3.1     
 #> — ✔ tidyr        1.3.2     
 #> — ✔ readr        2.2.0     
-#> — ✔ purrr        1.2.1     
+#> — ✔ purrr        1.2.2     
 #> — ✔ dplyr        1.2.1     
 #> — ✔ stringr      1.6.0     
 #> — ✔ forcats      1.0.1     
 #> — ✔ lubridate    1.9.5     
-#> ✔ readxl       1.4.5     
+#> ✔ readxl       1.6.0     
 #> ✔ Geom defaults updated
 #> ✔ Theme set to theme_pedr()
 ```

@@ -11,3 +11,7 @@ Useful links:
 ## Author
 
 **Maintainer**: Peder Sebastian Martinsen <peder.s.martinsen@gmail.com>
+
+Authors:
+
+- Peder Sebastian Martinsen <peder.s.martinsen@gmail.com>
