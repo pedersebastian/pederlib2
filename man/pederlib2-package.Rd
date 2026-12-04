@@ -18,5 +18,10 @@ Useful links:
 \author{
 \strong{Maintainer}: Peder Sebastian Martinsen \email{peder.s.martinsen@gmail.com}
 
+Authors:
+\itemize{
+  \item Peder Sebastian Martinsen \email{peder.s.martinsen@gmail.com}
+}
+
 }
 \keyword{internal}
