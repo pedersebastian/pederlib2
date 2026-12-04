@@ -26,11 +26,11 @@ library(pederlib2)
 startup(quiet = TRUE)
 ```
 
-Pass `2` to also load tidymodels core packages:
+Use `tidymodels = TRUE` to also load the core tidymodels packages:
 
 ``` r
 
-startup(2)
+startup(tidymodels = TRUE)
 ```
 
 ### `theme_pedr()`

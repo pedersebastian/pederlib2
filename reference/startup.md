@@ -2,35 +2,44 @@
 
 Attaches commonly used packages and sets ggplot2 defaults:
 
-- Default (no args): tidyverse + readxl
+- tidyverse and readxl are always attached.
 
-- `startup(2)`: adds tidymodels core packages
+- With `tidymodels = TRUE`, the core tidymodels packages are attached
+  too.
+
+Geom defaults for points and rectangles are set to a dark blue, and
+[`theme_pedr()`](https://pedersebastian.github.io/pederlib2/reference/theme_pedr.md)
+becomes the active theme.
 
 ## Usage
 
 ``` r
-startup(..., quiet = FALSE)
+startup(..., tidymodels = FALSE, quiet = FALSE)
 ```
 
 ## Arguments
 
 - ...:
 
-  optional numeric flags. Pass `2` to also attach tidymodels packages.
+  **\[deprecated\]** Previously `startup(2)` attached tidymodels; use
+  `tidymodels = TRUE` instead.
+
+- tidymodels:
+
+  If `TRUE`, also attach the core tidymodels packages.
 
 - quiet:
 
-  if `TRUE`, suppresses all messages
+  If `TRUE`, suppresses all messages.
 
 ## Value
 
-invisibly returns a character vector of attached package names
+The names of the attached packages, invisibly.
 
 ## Examples
 
 ``` r
 startup()
-#> ! Can not find the font "BentonSans Regular", will use the standard font.
 #> ── Attaching packs: ────────────────────────────────────────────────────────────
 #> 
 #> ───────────────────────────────  * Tidyverse: *  ───────────────────────────────
@@ -46,4 +55,6 @@ startup()
 #> ✔ readxl       1.6.0     
 #> ✔ Geom defaults updated
 #> ✔ Theme set to theme_pedr()
+#> ! Can not find the font "BentonSans Regular", will use the standard font.
+startup(tidymodels = TRUE, quiet = TRUE)
 ```
