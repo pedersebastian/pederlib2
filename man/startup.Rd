@@ -4,25 +4,34 @@
 \alias{startup}
 \title{Start up}
 \usage{
-startup(..., quiet = FALSE)
+startup(..., tidymodels = FALSE, quiet = FALSE)
 }
 \arguments{
-\item{...}{optional numeric flags. Pass \code{2} to also attach tidymodels packages.}
+\item{...}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Previously \code{startup(2)}
+attached tidymodels; use \code{tidymodels = TRUE} instead.}
 
-\item{quiet}{if \code{TRUE}, suppresses all messages}
+\item{tidymodels}{If \code{TRUE}, also attach the core tidymodels packages.}
+
+\item{quiet}{If \code{TRUE}, suppresses all messages.}
 }
 \value{
-invisibly returns a character vector of attached package names
+The names of the attached packages, invisibly.
 }
 \description{
 Attaches commonly used packages and sets ggplot2 defaults:
 \itemize{
-\item Default (no args): tidyverse + readxl
-\item \code{startup(2)}: adds tidymodels core packages
+\item tidyverse and readxl are always attached.
+\item With \code{tidymodels = TRUE}, the core tidymodels packages are attached too.
 }
+
+Geom defaults for points and rectangles are set to a dark blue, and
+\code{\link[=theme_pedr]{theme_pedr()}} becomes the active theme.
 }
 \examples{
 \dontshow{if (rlang::is_installed(c("tidyverse", "readxl"))) withAutoprint(\{ # examplesIf}
 startup()
+\dontshow{\}) # examplesIf}
+\dontshow{if (rlang::is_installed(c("tidyverse", "readxl", "tidymodels"))) withAutoprint(\{ # examplesIf}
+startup(tidymodels = TRUE, quiet = TRUE)
 \dontshow{\}) # examplesIf}
 }
