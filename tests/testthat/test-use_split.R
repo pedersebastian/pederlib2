@@ -54,3 +54,18 @@ test_that("use_split() validates its inputs", {
   expect_error(use_split(mtcars, prop = 1), "prop")
   expect_error(use_split(mtcars, prefix = ""), "prefix")
 })
+
+test_that("use_split() copies the code to the clipboard when asked", {
+  skip_if_not_installed("clipr")
+  copied <- NULL
+  local_mocked_bindings(
+    write_clip = function(content, ...) copied <<- content,
+    .package = "clipr"
+  )
+
+  expect_message(
+    expect_output(code <- use_split(mtcars, clipboard = TRUE)),
+    "copied to the clipboard"
+  )
+  expect_equal(copied, code)
+})

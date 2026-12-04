@@ -28,8 +28,8 @@ test_that("list_locale() returns a sorted character vector", {
 })
 
 test_that("list_locale() errors on Windows", {
-  skip_on_os(c("mac", "linux", "solaris"))
-  expect_error(list_locale())
+  local_mocked_bindings(is_windows = function() TRUE)
+  expect_error(list_locale(), "not supported on Windows")
 })
 
 test_that("to_tribble() emits a message", {

@@ -3,14 +3,16 @@
 #' @returns a list of locale found
 #' @export
 #'
-#' @examples
+#' @examplesIf .Platform$OS.type != "windows"
 #' list_locale()
 list_locale <- function() {
-  if (.Platform$OS.type == "windows") {
+  if (is_windows()) {
     cli::cli_abort("{.fn list_locale} is not supported on Windows.")
   }
   sort(system("locale -a", intern = TRUE))
 }
+
+is_windows <- function() .Platform$OS.type == "windows"
 
 
 #' Komma
