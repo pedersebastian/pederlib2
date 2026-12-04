@@ -22,5 +22,7 @@ Attaches commonly used packages and sets ggplot2 defaults:
 }
 }
 \examples{
+\dontshow{if (rlang::is_installed(c("tidyverse", "readxl"))) withAutoprint(\{ # examplesIf}
 startup()
+\dontshow{\}) # examplesIf}
 }
