@@ -74,11 +74,17 @@ startup <- function(..., tidymodels = FALSE, quiet = FALSE) {
 
   ggplot2::update_geom_defaults("rect", list(fill = "#1d3557", alpha = 0.9))
   ggplot2::update_geom_defaults("point", list(color = "#1d3557", alpha = 0.9))
-  theme_output <-
-    utils::capture.output(
-      ggplot2::theme_set(theme_pedr()),
-      type = "message"
-    )
+  # Hold back theme_pedr()'s messages (e.g. a missing font) so `quiet`
+  # can silence them and they are shown after the package overview.
+  theme_msgs <- character()
+  theme <- withCallingHandlers(
+    theme_pedr(),
+    message = function(cnd) {
+      theme_msgs <<- c(theme_msgs, conditionMessage(cnd))
+      invokeRestart("muffleMessage")
+    }
+  )
+  ggplot2::theme_set(theme)
 
   for (pkg in c("tidyverse", "readxl")) {
     attach_pkg(pkg)
@@ -113,8 +119,8 @@ startup <- function(..., tidymodels = FALSE, quiet = FALSE) {
     message(paste(msg, collapse = "\n"))
     cli::cli_alert_success("Geom defaults updated")
     cli::cli_alert_success("Theme set to theme_pedr()")
-    if (length(theme_output) > 0) {
-      message(paste(theme_output, collapse = "\n"))
+    for (msg in theme_msgs) {
+      message(msg, appendLF = FALSE)
     }
   }
   invisible(attached_pkg)
