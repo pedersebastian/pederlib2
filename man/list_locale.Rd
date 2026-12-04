@@ -13,5 +13,7 @@ a list of locale found
 List locales
 }
 \examples{
+\dontshow{if (.Platform$OS.type != "windows") withAutoprint(\{ # examplesIf}
 list_locale()
+\dontshow{\}) # examplesIf}
 }

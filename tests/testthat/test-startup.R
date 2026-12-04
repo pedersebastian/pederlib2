@@ -45,6 +45,8 @@ test_that("startup() reports what it did unless quiet", {
   skip_if_not_installed("readxl")
   local_ggplot2_state()
 
-  expect_message(startup(), "Attaching packs")
+  msgs <- capture_messages(capture_output(startup()))
+  expect_match(msgs, "Attaching packs", all = FALSE)
+  expect_match(msgs, "Theme set to", all = FALSE)
   expect_silent(startup(quiet = TRUE))
 })
