@@ -243,3 +243,38 @@ test_that("theme with minimal margins works", {
     plot_minimal
   )
 })
+
+test_that("validation errors are reported from theme_pedr()", {
+  cnd <- rlang::catch_cnd(theme_pedr(base_size = -1), "error")
+  expect_equal(cnd$call[[1]], quote(theme_pedr))
+
+  cnd <- rlang::catch_cnd(theme_pedr(strip_color = "notacolour"), "error")
+  expect_equal(cnd$call[[1]], quote(theme_pedr))
+
+  cnd <- rlang::catch_cnd(theme_pedr(font_family = 1), "error")
+  expect_equal(cnd$call[[1]], quote(theme_pedr))
+})
+
+test_that("generic font families are accepted without lookup", {
+  for (family in c("sans", "serif", "mono")) {
+    expect_no_message(theme_obj <- theme_pedr(font_family = family))
+    expect_equal(theme_obj$text$family, family)
+  }
+})
+
+test_that("unknown fonts fall back to the default font with a message", {
+  expect_message(
+    theme_obj <- theme_pedr(font_family = "ThisFontDoesNotExist999"),
+    "Can not find the font"
+  )
+  expect_equal(theme_obj$text$family, "")
+})
+
+test_that("font lookup is exact, not a partial match", {
+  local_mocked_bindings(
+    system_fonts = function() data.frame(family = "Comic Sans MS"),
+    .package = "systemfonts"
+  )
+  expect_message(theme_pedr(font_family = "Comic"), "Can not find the font")
+  expect_no_message(theme_pedr(font_family = "comic sans ms"))
+})
