@@ -117,36 +117,43 @@ use_split <- function(
 }
 
 split_code <- function(data_text, prefix, strata, resamples, times, prop) {
-  strata_arg <- if (is.null(strata)) "" else glue(", strata = {strata}")
+  strata_arg <- if (is.null(strata)) "" else paste0(", strata = ", strata)
   prop_arg <- if (isTRUE(all.equal(prop, 3 / 4))) {
     ""
   } else {
-    glue(", prop = {format(prop, digits = 3)}")
+    paste0(", prop = ", format(prop, digits = 3))
   }
+  split_name <- paste0(prefix, "_split")
+  train_name <- paste0(prefix, "_train")
 
   code <- c(
     "library(tidymodels)",
     "",
-    glue("set.seed({sample.int(1e5, 1)})"),
-    glue("{prefix}_split <- initial_split({data_text}{prop_arg}{strata_arg})"),
-    glue("{prefix}_train <- training({prefix}_split)"),
-    glue("{prefix}_test <- testing({prefix}_split)")
+    new_seed(),
+    paste0(split_name, " <- initial_split(", data_text, prop_arg, strata_arg, ")"),
+    paste0(train_name, " <- training(", split_name, ")"),
+    paste0(prefix, "_test <- testing(", split_name, ")")
   )
 
   if (resamples != "none") {
-    resample_call <- switch(resamples,
-      vfold = glue("vfold_cv({prefix}_train, v = {times}{strata_arg})"),
-      bootstraps = glue(
-        "bootstraps({prefix}_train, times = {times}{strata_arg})"
+    resample_call <- switch(
+      resamples,
+      vfold = paste0("vfold_cv(", train_name, ", v = ", times, strata_arg, ")"),
+      bootstraps = paste0(
+        "bootstraps(", train_name, ", times = ", times, strata_arg, ")"
       )
     )
     code <- c(
       code,
       "",
-      glue("set.seed({sample.int(1e5, 1)})"),
-      glue("{prefix}_folds <- {resample_call}")
+      new_seed(),
+      paste0(prefix, "_folds <- ", resample_call)
     )
   }
 
-  as.character(code)
+  code
+}
+
+new_seed <- function() {
+  paste0("set.seed(", sample.int(1e5, 1), ")")
 }

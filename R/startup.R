@@ -54,19 +54,23 @@ startup <- function(..., quiet = FALSE) {
 
   attached_pkg <- c(type_1, "readxl")
 
-  walk(c("tidyverse", "readxl"), attach_pkg)
+  for (pkg in c("tidyverse", "readxl")) {
+    attach_pkg(pkg)
+  }
 
   type_1_info <- c(
     cli::rule(center = cli::col_blue(" * Tidyverse: * ")),
-    map(type_1, \(x) print_pkg(x, TRUE)),
-    map("readxl", \(x) print_pkg(x, FALSE))
+    print_pkgs(type_1, indent = TRUE),
+    print_pkgs("readxl", indent = FALSE)
   )
 
   if (2 %in% dots) {
-    walk(type_2, attach_pkg)
+    for (pkg in type_2) {
+      attach_pkg(pkg)
+    }
     type_2_info <- c(
       cli::rule(center = cli::col_blue(" * Tidymodels: * ")),
-      map(type_2, \(x) print_pkg(x, TRUE))
+      print_pkgs(type_2, indent = TRUE)
     )
     attached_pkg <- c(attached_pkg, type_2)
   }
@@ -93,6 +97,10 @@ attach_pkg <- function(pkg) {
       library(pkg, character.only = TRUE, warn.conflicts = FALSE)
     )
   )
+}
+
+print_pkgs <- function(pkgs, indent = FALSE) {
+  vapply(pkgs, print_pkg, character(1), indent = indent, USE.NAMES = FALSE)
 }
 
 print_pkg <- function(pkg, indent = FALSE, symbol = cli::symbol$tick) {

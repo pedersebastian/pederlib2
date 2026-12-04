@@ -54,7 +54,8 @@ theme_pedr <- function(base_size = 11,
   )
 
 
-  out %+replace%
+  ggplot2::`%+replace%`(
+    out,
     ggplot2::theme(
       strip.text = ggplot2::element_text(
         hjust = 0.5, size = strip_text_size,
@@ -80,6 +81,7 @@ theme_pedr <- function(base_size = 11,
         family = font_family
       )
     )
+  )
 }
 
 
@@ -126,7 +128,6 @@ validate_theme <- function(base_size,
     cli::cli_abort("{.arg strip_color} must be a single string.")
   }
 
-  rlang::check_installed("grDevices")
   tryCatch(
     grDevices::col2rgb(strip_color),
     error = function(e) {

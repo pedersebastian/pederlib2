@@ -13,16 +13,16 @@ Suggests:
     tidymodels,
     readxl,
     vdiffr,
-    grDevices,
     clipr,
-    withr
+    withr,
+    lifecycle
 Config/testthat/edition: 3
 Depends:
     R (>= 4.1)
-Imports: 
-    glue,
-    lifecycle,
+Imports:
     cli,
+    grDevices,
+    utils,
     rlang,
     ggplot2,
     ggh4x,
