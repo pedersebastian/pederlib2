@@ -22,16 +22,18 @@
 #'   geom_point() +
 #'   facet_wrap(vars(vs)) +
 #'   theme_pedr(font_family = "serif")
-theme_pedr <- function(base_size = 11,
-                       strip_text_size = 12,
-                       strip_text_margin = 5,
-                       subtitle_size = 13,
-                       subtitle_margin = 10,
-                       plot_title_size = 16,
-                       plot_title_margin = 10,
-                       strip_color = "gray90",
-                       font_family = "BentonSans Regular",
-                       ...) {
+theme_pedr <- function(
+  base_size = 11,
+  strip_text_size = 12,
+  strip_text_margin = 5,
+  subtitle_size = 13,
+  subtitle_margin = 10,
+  plot_title_size = 16,
+  plot_title_margin = 10,
+  strip_color = "gray90",
+  font_family = "BentonSans Regular",
+  ...
+) {
   validate_theme(
     base_size = base_size,
     strip_text_size = strip_text_size,
@@ -50,15 +52,16 @@ theme_pedr <- function(base_size = 11,
 
   out <- ggplot2::theme_minimal(
     base_family = font_family,
-    base_size = base_size, ...
+    base_size = base_size,
+    ...
   )
-
 
   ggplot2::`%+replace%`(
     out,
     ggplot2::theme(
       strip.text = ggplot2::element_text(
-        hjust = 0.5, size = strip_text_size,
+        hjust = 0.5,
+        size = strip_text_size,
         margin = ggplot2::margin(b = strip_text_margin),
         family = font_family
       ),
@@ -70,13 +73,15 @@ theme_pedr <- function(base_size = 11,
         linetype = NULL
       ),
       plot.subtitle = ggplot2::element_text(
-        hjust = 0.5, size = subtitle_size,
+        hjust = 0.5,
+        size = subtitle_size,
         margin = ggplot2::margin(b = subtitle_margin),
         family = font_family,
         color = "gray10"
       ),
       plot.title = ggplot2::element_text(
-        hjust = 0.5, size = plot_title_size,
+        hjust = 0.5,
+        size = plot_title_size,
         margin = ggplot2::margin(b = plot_title_margin),
         family = font_family
       )
@@ -85,9 +90,11 @@ theme_pedr <- function(base_size = 11,
 }
 
 
-check_positive_number <- function(x,
-                                  arg = rlang::caller_arg(x),
-                                  call = rlang::caller_env()) {
+check_positive_number <- function(
+  x,
+  arg = rlang::caller_arg(x),
+  call = rlang::caller_env()
+) {
   if (!rlang::is_scalar_double(x) && !rlang::is_scalar_integer(x)) {
     cli::cli_abort("{.arg {arg}} must be a single number.", call = call)
   }
@@ -96,9 +103,11 @@ check_positive_number <- function(x,
   }
 }
 
-check_nonneg_number <- function(x,
-                                arg = rlang::caller_arg(x),
-                                call = rlang::caller_env()) {
+check_nonneg_number <- function(
+  x,
+  arg = rlang::caller_arg(x),
+  call = rlang::caller_env()
+) {
   if (!rlang::is_scalar_double(x) && !rlang::is_scalar_integer(x)) {
     cli::cli_abort("{.arg {arg}} must be a single number.", call = call)
   }

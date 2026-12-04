@@ -141,7 +141,6 @@ test_that("font_family validation works", {
     "font_family.* must be a single string."
   )
 
-
   # Vanlig font skal ikke gi warning
   expect_no_warning(
     theme_pedr(font_family = "sans")

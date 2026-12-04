@@ -1,7 +1,6 @@
 library(ggplot2)
 
 
-
 plot1 <-
   ggplot(mtcars, aes(mpg, disp)) +
   geom_point() +
