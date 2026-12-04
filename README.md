@@ -80,7 +80,5 @@ Lists all locales available on the system.
 
 ``` r
 head(list_locale(), 10)
-#>  [1] "af_ZA"            "af_ZA.ISO8859-1"  "af_ZA.ISO8859-15" "af_ZA.UTF-8"     
-#>  [5] "am_ET"            "am_ET.UTF-8"      "ar_AE"            "ar_AE.UTF-8"     
-#>  [9] "ar_EG"            "ar_EG.UTF-8"
+#> [1] "C"          "C.utf8"     "en_US.utf8" "POSIX"
 ```
