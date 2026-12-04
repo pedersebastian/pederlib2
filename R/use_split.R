@@ -68,7 +68,11 @@ use_split <- function(
   }
 
   if (is.null(times)) {
-    times <- switch(resamples, vfold = 10L, bootstraps = 25L, NULL)
+    times <- switch(resamples,
+      vfold = 10L,
+      bootstraps = 25L,
+      NULL
+    )
   } else if (
     !is.numeric(times) ||
       length(times) != 1 ||
@@ -130,8 +134,7 @@ split_code <- function(data_text, prefix, strata, resamples, times, prop) {
   )
 
   if (resamples != "none") {
-    resample_call <- switch(
-      resamples,
+    resample_call <- switch(resamples,
       vfold = glue("vfold_cv({prefix}_train, v = {times}{strata_arg})"),
       bootstraps = glue(
         "bootstraps({prefix}_train, times = {times}{strata_arg})"
