@@ -1,32 +1,32 @@
 Package: pederlib2
-Title: Personal package take two 
+Title: Personal package take two
 Version: 0.1.0
 Authors@R: 
     person("Peder Sebastian", "Martinsen", , "peder.s.martinsen@gmail.com", role = c("aut", "cre"))
-Description: Personal package. 
+Description: Personal package.
 License: MIT + file LICENSE
-Encoding: UTF-8
-Roxygen: list(markdown = TRUE)
-Suggests:
-    testthat,
-    tidyverse,
-    tidymodels,
-    readxl,
-    vdiffr,
-    clipr,
-    withr,
-    lifecycle
-Config/testthat/edition: 3
+URL: https://pedersebastian.github.io/pederlib2/
 Depends:
     R (>= 4.1)
 Imports:
     cli,
-    grDevices,
-    utils,
-    rlang,
-    ggplot2,
     ggh4x,
-    systemfonts, 
-    scales
-URL: https://pedersebastian.github.io/pederlib2/
+    ggplot2 (>= 4.0.0),
+    grDevices,
+    rlang,
+    scales,
+    systemfonts,
+    utils
+Suggests:
+    clipr,
+    lifecycle,
+    readxl,
+    testthat (>= 3.1.7),
+    tidymodels,
+    tidyverse,
+    vdiffr,
+    withr
 Config/roxygen2/version: 8.1.2
+Config/testthat/edition: 3
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
