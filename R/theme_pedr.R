@@ -107,49 +107,59 @@ check_nonneg_number <- function(x,
   }
 }
 
-validate_theme <- function(base_size,
-                           strip_text_size,
-                           strip_text_margin,
-                           subtitle_size,
-                           subtitle_margin,
-                           plot_title_size,
-                           plot_title_margin,
-                           strip_color) {
-  rlang::check_required(base_size)
-  check_positive_number(base_size)
-  check_positive_number(strip_text_size)
-  check_nonneg_number(strip_text_margin)
-  check_positive_number(subtitle_size)
-  check_nonneg_number(subtitle_margin)
-  check_positive_number(plot_title_size)
-  check_nonneg_number(plot_title_margin)
+validate_theme <- function(
+  base_size,
+  strip_text_size,
+  strip_text_margin,
+  subtitle_size,
+  subtitle_margin,
+  plot_title_size,
+  plot_title_margin,
+  strip_color,
+  call = rlang::caller_env()
+) {
+  check_positive_number(base_size, call = call)
+  check_positive_number(strip_text_size, call = call)
+  check_nonneg_number(strip_text_margin, call = call)
+  check_positive_number(subtitle_size, call = call)
+  check_nonneg_number(subtitle_margin, call = call)
+  check_positive_number(plot_title_size, call = call)
+  check_nonneg_number(plot_title_margin, call = call)
 
   if (!rlang::is_string(strip_color)) {
-    cli::cli_abort("{.arg strip_color} must be a single string.")
+    cli::cli_abort("{.arg strip_color} must be a single string.", call = call)
   }
 
   tryCatch(
     grDevices::col2rgb(strip_color),
     error = function(e) {
-      cli::cli_abort("{.arg strip_color} is not a valid colour: {.val {strip_color}}")
+      cli::cli_abort(
+        "{.arg strip_color} is not a valid colour: {.val {strip_color}}",
+        call = call
+      )
     }
   )
+  invisible()
 }
 
+# Generic families that R's graphics devices map to a real font themselves.
+generic_font_families <- c("sans", "serif", "mono")
 
-validate_font <- function(font_family) {
+validate_font <- function(font_family, call = rlang::caller_env()) {
   if (!rlang::is_string(font_family)) {
-    cli::cli_abort("{.arg font_family} must be a single string.")
+    cli::cli_abort("{.arg font_family} must be a single string.", call = call)
+  }
+
+  if (tolower(font_family) %in% generic_font_families) {
+    return(font_family)
   }
 
   available_fonts <- systemfonts::system_fonts()$family
-  font_exist <- any(grepl(font_family, available_fonts, ignore.case = TRUE))
-
-  if (!font_exist) {
+  if (!tolower(font_family) %in% tolower(available_fonts)) {
     cli::cli_alert_warning(
       "Can not find the font {.val {font_family}}, will use the standard font."
     )
-    font_family <- NULL
+    return("")
   }
-  return(font_family)
+  font_family
 }
