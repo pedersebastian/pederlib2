@@ -10,7 +10,7 @@
 #' @returns invisibly returns a character vector of attached package names
 #' @export
 #'
-#' @examples
+#' @examplesIf rlang::is_installed(c("tidyverse", "readxl"))
 #' startup()
 startup <- function(..., quiet = FALSE) {
   ggplot2::update_geom_defaults("rect", list(fill = "#1d3557", alpha = 0.9))
@@ -54,6 +54,7 @@ startup <- function(..., quiet = FALSE) {
 
   attached_pkg <- c(type_1, "readxl")
 
+  rlang::check_installed(c("tidyverse", "readxl"))
   for (pkg in c("tidyverse", "readxl")) {
     attach_pkg(pkg)
   }
@@ -65,6 +66,7 @@ startup <- function(..., quiet = FALSE) {
   )
 
   if (2 %in% dots) {
+    rlang::check_installed(type_2)
     for (pkg in type_2) {
       attach_pkg(pkg)
     }
@@ -86,7 +88,9 @@ startup <- function(..., quiet = FALSE) {
     message(paste(msg, collapse = "\n"))
     cli::cli_alert_success("Geom defaults updated")
     cli::cli_alert_success("Theme set to theme_pedr()")
-    cat(theme_output)
+    if (length(theme_output) > 0) {
+      message(paste(theme_output, collapse = "\n"))
+    }
   }
   invisible(attached_pkg)
 }
